@@ -17,7 +17,7 @@ Images are built and published by GitHub Actions on a GitHub Release to
 ## Install
 
 1. **Settings → Add-ons → Add-on store → ⋮ → Repositories**.
-2. Add `https://github.com/grunjol/addon-audiocpp`.
+2. Add `https://github.com/grunjol/hassio-repository`.
 3. Install **audio.cpp** and start it. The selected models are downloaded on first start
    into `/share/audiocpp/models`.
 
@@ -33,13 +33,14 @@ Full option documentation lives in the add-on **Documentation** tab
    That triggers `.github/workflows/main.yml`, which builds `amd64` and `aarch64` and
    publishes `ghcr.io/grunjol/addon-audiocpp:<version>` and `:latest` behind a
    multi-architecture manifest.
-4. Optional: register the add-on in the `grunjol/hassio-repository` catalog
-   (`audiocpp/` directory with its `config.yaml` and `CHANGELOG.md`).
+4. Sync the add-on into the `grunjol/hassio-repository` catalog
+   (`audiocpp/` directory: keep `config.yaml`, `CHANGELOG.md`, `DOCS.md`, `README.md` and
+   `translations/` in sync, and bump the version there too).
+5. Commit and push `hassio-repository` so HA Supervisor can offer the update.
 
 ## Layout
 
 ```text
-repository.json              # add-on store catalog for the Supervisor
 audiocpp/
 ├── config.yaml              # options, schema, devices, ingress
 ├── Dockerfile               # FROM upstream + libvulkan1/mesa + entrypoint
