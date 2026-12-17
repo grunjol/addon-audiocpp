@@ -1,4 +1,7 @@
-ARG BUILD_FROM=ghcr.io/0xshug0/audio.cpp:full-vulkan
+# Upstream audio.cpp 0.9.8 (full-vulkan). Pinned by tag AND digest because the bare
+# :full-vulkan tag is rebuilt from upstream main every day: without the pin, rebuilding
+# the add-on would bundle commits newer than the upstream release the version names.
+ARG BUILD_FROM=ghcr.io/0xshug0/audio.cpp:0.9.8-full-vulkan@sha256:b95ec590010bd613b61f4b5857c9d121cdf02c3569815ae6fe045f93a269848b
 FROM ${BUILD_FROM}
 
 # The upstream image is a plain Ubuntu runtime: unprivileged user, no HA

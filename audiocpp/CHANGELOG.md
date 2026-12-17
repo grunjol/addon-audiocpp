@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.9.8
+
+- Upstream base bumped to **audio.cpp v0.9.8** (tag `v0.9.8`, released 2026-12-08; 315 commits
+  over the v0.9.4 base this add-on tracked before). No add-on-local fixes ride on top of this
+  release, so the add-on version follows the upstream version directly: the `0.9.4.N` suffixes
+  were local increments over v0.9.4.
+- The base image is now pinned by tag **and digest**
+  (`ghcr.io/0xshug0/audio.cpp:0.9.8-full-vulkan@sha256:b95ec590010bd613b61f4b5857c9d121cdf02c3569815ae6fe045f93a269848b`).
+  The bare `:full-vulkan` tag is rebuilt from upstream `main` every day, so a rebuild with it would
+  silently bundle commits newer than any release.
+- Upstream fixes relevant to the models this add-on runs:
+  - PocketTTS streaming quality fixes and faster PocketTTS decoders (v0.9.6) — affects the `tts`
+    model (PocketTTS bf16 with the cloned voice reference).
+  - Lower streaming delay and less Nemotron prefill work/transfers (v0.9.5) — affects `asr-live`
+    (Nemotron 3.5 ASR streaming).
+  - `pocket_tts`: prompt ends like the reference, capitalization after opening quotes (v0.9.7).
+  - `parakeet` long-silence blank transcriptions (v0.9.8) — not used here (Canary), listed for
+    completeness.
+- Checked against the v0.9.8 tree before releasing: the server configuration keys written by
+  `run.sh` (`models` with `id`/`family`/`path`/`task`/`mode`/`default_request_options`/
+  `default_voice_preset`/`voice_presets`, plus `models_root`, `lazy_load`, `max_loaded_models`,
+  `backend`, `threads`) are still parsed by `app/server/config.cpp`; `audiocpp_server` and
+  `audiocpp_cli` and the flags used (`--config`, `--ui`, `--ui-management`, `--list-devices`,
+  `--backend`) still exist; `--list-devices` still prints `<backend>:<index>` so the entrypoint's
+  Vulkan probe (`grep -E 'Vulkan[0-9]*:0'`) keeps matching; and the request options used for
+  `canary_asr` (`language`, `punc`) and `nemotron_asr` (`language`) are still declared in their
+  `model_specs/*.json`. Package ids and HuggingFace paths are unchanged, so existing files under
+  `/share/audiocpp/models` are reused without re-downloading.
+
 ## 0.9.4.17
 
 - The HTTP API is published on host port `8099`, so LAN clients (the dictation tool, scripts)

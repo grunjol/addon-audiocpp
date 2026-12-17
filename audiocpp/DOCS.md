@@ -2,7 +2,7 @@
 
 Local audio inference engine ([audio.cpp](https://github.com/0xShug0/audio.cpp)) packaged
 as a Home Assistant add-on. It runs on the official
-`ghcr.io/0xshug0/audio.cpp:full-vulkan` image (audio.cpp v0.9.4, Apache-2.0): nothing is
+`ghcr.io/0xshug0/audio.cpp:0.9.8-full-vulkan` image (audio.cpp v0.9.8, Apache-2.0): nothing is
 compiled here, the add-on only adds the configuration, the entrypoint and the Vulkan
 userspace libraries.
 
